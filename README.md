@@ -214,19 +214,65 @@ curl -X POST -H "Authorization: Bearer $TOKEN" \
 
 ---
 
-## Interactive Docs
+## Manual Testing API's using tools
 
 Once the server is running, open:
+- **postman**: http://localhost:8000/
+  OR
 - **Swagger UI**: http://localhost:8000/docs
 - **ReDoc**: http://localhost:8000/redoc
 
-Click **Authorize** in Swagger, enter `Bearer <your_jwt_token>` to test endpoints interactively.
+Click **Authorize** in Swagger/postman, enter `Bearer <your_jwt_token>` to test endpoints interactively. Under **Headers** set `Content-Type: application/json`.Also under Body tab → select raw → select JSON
+```
+1. For POST /issues/ — Create an Issue
+{
+  "owner": "your-github-username",
+  "repo": "your-repo-name",
+  "title": "Bug: App crashes on startup",
+  "body": "## Description\nThe app crashes when launched on Windows 11.\n\n## Steps to Reproduce\n1. Clone the repo\n2. Run `python main.py`\n3. See error",
+  "labels": ["bug", "high-priority"],
+  "assignees": ["your-github-username"]
+}
+Expected Response (201 Created) as follows:
+{
+  "id": 2345678901,
+  "number": 1,
+  "title": "Bug: App crashes on startup",
+  "body": "## Description\nThe app crashes...",
+  "state": "open",
+  "html_url": "https://github.com/your-username/your-repo/issues/1",
+  "user": { "login": "your-github-username", ... },
+  "labels": [...],
+  "created_at": "2026-04-03T10:00:00Z"
+}
 
+2. For POST /issues/pull-request — Create a Pull Request
+{
+  "owner": "your-github-username",
+  "repo": "your-repo-name",
+  "title": "Feature: Add dark mode",
+  "body": "## Summary\nThis PR adds a dark mode toggle to the settings page.\n\n## Changes\n- Added `DarkModeToggle` component\n- Updated theme config",
+  "head": "feature/dark-mode",
+  "base": "main"
+}
+Expected Response (201 Created) as follows:
+{
+  "id": 1234567890,
+  "number": 2,
+  "title": "Feature: Add dark mode",
+  "state": "open",
+  "html_url": "https://github.com/your-username/your-repo/pull/2",
+  "head": { "ref": "feature/dark-mode", ... },
+  "base": { "ref": "main", ... },
+  "created_at": "2026-04-03T10:05:00Z"
+}
+```
 ---
 
 ## Running Tests
 
 ```bash
+# execute following command in other terminal from same project directory while running the server using 'uvicorn app.main:app --reload' in other terminal
 pytest -v
 ```
 
