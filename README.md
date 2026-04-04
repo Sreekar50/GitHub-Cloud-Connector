@@ -78,7 +78,8 @@ Edit `.env` and choose **one** authentication method:
 GITHUB_CLIENT_ID=your_client_id_here
 GITHUB_CLIENT_SECRET=your_client_secret_here
 GITHUB_REDIRECT_URI=http://localhost:8000/auth/callback
-SECRET_KEY=your-random-secret-key
+SECRET_KEY=your-random-secret-key #python -c "import secrets; print(secrets.token_hex(32))
+ACCESS_TOKEN_EXPIRE_MINUTES=60 #you can modify it
 ```
 
 #### Option B — Personal Access Token (Simpler)
@@ -89,7 +90,8 @@ SECRET_KEY=your-random-secret-key
 
 ```env
 GITHUB_PAT=ghp_your_token_here
-SECRET_KEY=your-random-secret-key
+SECRET_KEY=your-random-secret-key #python -c "import secrets; print(secrets.token_hex(32))
+ACCESS_TOKEN_EXPIRE_MINUTES=60 #you can modify it
 ```
 
 ### 3. Run the Server
